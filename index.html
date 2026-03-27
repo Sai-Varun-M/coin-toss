@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Toss — Premium Coin Flip</title>
+  <meta name="description" content="A stunningly minimal 3D animated coin toss experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Minimal ambient background -->
+  <div class="ambient-bg">
+    <div class="glow center-glow"></div>
+  </div>
+
+  <main class="app">
+
+    <!-- Top Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </svg>
+        <span>Aura<strong>Toss</strong></span>
+      </div>
+      <div class="streak-badge" id="streak-badge">
+        <span class="streak-icon">✦</span>
+        <span id="streak-label">Waiting</span>
+      </div>
+    </header>
+
+    <!-- Main Content Stage -->
+    <section class="stage">
+      
+      <!-- 3D Coin -->
+      <div class="coin-stage" id="coin-stage">
+        
+        <div class="coin-wrapper" id="coin-wrapper">
+          <div class="coin" id="coin">
+            <div class="coin-core"></div>
+            
+            <!-- Front Face: HEADS -->
+            <div class="coin-face coin-front">
+              <svg viewBox="0 0 200 200" class="coin-svg">
+                <defs>
+                  <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="50%" stop-color="#cbd5e1"/>
+                    <stop offset="100%" stop-color="#64748b"/>
+                  </linearGradient>
+                  <linearGradient id="silverInner" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#94a3b8"/>
+                    <stop offset="50%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#475569"/>
+                  </linearGradient>
+                </defs>
+                
+                <!-- Base -->
+                <circle cx="100" cy="100" r="98" fill="url(#silverGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+                <!-- Inner groove -->
+                <circle cx="100" cy="100" r="86" fill="url(#silverInner)" stroke="#64748b" stroke-width="2"/>
+                <!-- Surface -->
+                <circle cx="100" cy="100" r="82" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-dasharray="2 6"/>
+                
+                <!-- Typography -->
+                <text x="100" y="125" text-anchor="middle" font-family="Outfit, sans-serif" font-size="80" font-weight="300" fill="#334155" opacity="0.9">H</text>
+                <text x="100" y="160" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" font-weight="500" fill="#475569" letter-spacing="8">HEADS</text>
+                
+                <!-- Subtles crosshairs / aesthetic lines -->
+                <line x1="20" y1="100" x2="35" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="165" y1="100" x2="180" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="100" y1="20" x2="100" y2="35" stroke="#94a3b8" stroke-width="1.5"/>
+              </svg>
+            </div>
+            
+            <!-- Back Face: TAILS -->
+            <div class="coin-face coin-back">
+              <svg viewBox="0 0 200 200" class="coin-svg">
+                <!-- Share defs visually by repeating because inline SVG scoping -->
+                <defs>
+                  <linearGradient id="silverGrad2" x1="100%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="50%" stop-color="#cbd5e1"/>
+                    <stop offset="100%" stop-color="#64748b"/>
+                  </linearGradient>
+                  <linearGradient id="silverInner2" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#94a3b8"/>
+                    <stop offset="50%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#475569"/>
+                  </linearGradient>
+                </defs>
+                
+                <!-- Base -->
+                <circle cx="100" cy="100" r="98" fill="url(#silverGrad2)" stroke="#cbd5e1" stroke-width="1.5"/>
+                <!-- Inner groove -->
+                <circle cx="100" cy="100" r="86" fill="url(#silverInner2)" stroke="#64748b" stroke-width="2"/>
+                <!-- Surface -->
+                <circle cx="100" cy="100" r="82" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-dasharray="2 6"/>
+                
+                <!-- Typography -->
+                <text x="100" y="125" text-anchor="middle" font-family="Outfit, sans-serif" font-size="80" font-weight="300" fill="#334155" opacity="0.9">T</text>
+                <text x="100" y="160" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" font-weight="500" fill="#475569" letter-spacing="8">TAILS</text>
+                
+                <!-- Subtles crosshairs / aesthetic lines -->
+                <line x1="20" y1="100" x2="35" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="165" y1="100" x2="180" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="100" y1="20" x2="100" y2="35" stroke="#94a3b8" stroke-width="1.5"/>
+              </svg>
+            </div>
+            
+          </div>
+        </div>
+        <!-- Shadow -->
+        <div class="coin-shadow" id="coin-shadow"></div>
+      </div>
+
+      <!-- Result Text -->
+      <div class="result-text" id="result-text">Awaiting your flip.</div>
+
+    </section>
+
+    <!-- Action & Stats -->
+    <section class="controls">
+      <button class="flip-btn" id="flip-btn">
+        <span>FLIP COIN</span>
+      </button>
+
+      <div class="stats-pill">
+        <div class="stat">
+          <span class="stat-label">HEADS</span>
+          <span class="stat-val" id="heads-count">0</span>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <span class="stat-label">TAILS</span>
+          <span class="stat-val" id="tails-count">0</span>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <span class="stat-label">TOTAL</span>
+          <span class="stat-val" id="total-flips">0</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>

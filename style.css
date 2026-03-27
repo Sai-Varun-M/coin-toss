@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* ========================
+   RESET & BASE
+======================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #09090b; /* Very dark zinc */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #e2e8f0;
+  
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  
+  --font: 'Outfit', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font);
+  color: var(--text-main);
+  background: var(--bg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; /* optimization for mac */
+}
+
+/* ========================
+   AMBIENT BACKGROUND
+======================== */
+.ambient-bg {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+.center-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(300px, 80vw, 800px);
+  height: clamp(300px, 80vw, 800px);
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.08) 0%, transparent 60%);
+  filter: blur(80px);
+  animation: breathe 8s ease-in-out infinite alternate;
+  will-change: transform, opacity; /* hardware accel */
+}
+
+@keyframes breathe {
+  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+
+/* ========================
+   LAYOUT
+======================== */
+.app {
+  position: relative; z-index: 10;
+  height: 100vh;
+  display: flex; flex-direction: column;
+  padding: clamp(1rem, 4vw, 2rem);
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ========================
+   HEADER
+======================== */
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 60px;
+  opacity: 0.8;
+  animation: fadeIn 1s ease forwards;
+  will-change: opacity, transform;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 8px;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  font-weight: 300; letter-spacing: 1px;
+}
+.logo strong { font-weight: 600; }
+.logo svg { color: var(--text-main); width: clamp(20px, 5vw, 24px); height: auto; }
+
+.streak-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: clamp(0.75rem, 2.5vw, 0.85rem); font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.4s ease;
+  white-space: nowrap;
+}
+.streak-badge.active {
+  background: rgba(248, 250, 252, 0.08);
+  border-color: rgba(248, 250, 252, 0.2);
+  color: var(--text-main);
+  box-shadow: 0 0 15px rgba(248,250,252,0.1);
+}
+
+/* ========================
+   STAGE & COIN
+======================== */
+.stage {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 0; /* flex optimization */
+}
+
+.coin-stage {
+  width: clamp(200px, 50vw, 240px);
+  height: clamp(250px, 60vw, 300px);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 1000px;
+  margin-bottom: clamp(1rem, 5vw, 2rem);
+}
+
+.coin-wrapper {
+  position: relative; z-index: 2;
+  width: 100%; padding-bottom: 100%; /* forces 1:1 aspect ratio */
+  height: 0;
+}
+
+.coin {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 3.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+  will-change: transform; /* hardware accel */
+}
+
+/* Base rim of the coin */
+.coin-core {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(to right, #475569, #cbd5e1, #475569);
+  transform: translateZ(0); /* force render layer */
+}
+
+.coin-face {
+  position: absolute; inset: 0; border-radius: 50%;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 0 20px rgba(0,0,0,0.4);
+}
+.coin-front { transform: translateZ(6px); -webkit-transform: translateZ(6px); }
+.coin-back { transform: rotateY(180deg) translateZ(6px); -webkit-transform: rotateY(180deg) translateZ(6px); }
+
+.coin-svg { width: 100%; height: 100%; }
+
+/* Coin Toss Animation */
+.coin-stage.tossing .coin-wrapper {
+  animation: tossUp 3.5s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes tossUp {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30vh) scale(1.15); /* responsive height */ }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Soft Ground Shadow */
+.coin-shadow {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  width: 60%; 
+  height: 12px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 50%;
+  filter: blur(8px);
+  transition: all 0.3s;
+  z-index: 1;
+  will-change: width, opacity;
+}
+.coin-stage.tossing .coin-shadow {
+  animation: shadowShrink 3.5s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+@keyframes shadowShrink {
+  0% { width: 60%; opacity: 0.6; }
+  50% { width: 20%; opacity: 0.1; }
+  100% { width: 60%; opacity: 0.6; }
+}
+
+/* Result Text */
+.result-text {
+  font-size: clamp(1rem, 3.5vw, 1.1rem);
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  height: 30px;
+  transition: all 0.4s ease;
+  will-change: transform, opacity;
+  text-align: center;
+}
+.result-text.pop {
+  color: var(--text-main);
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+  transform: scale(1.05);
+}
+
+/* ========================
+   CONTROLS
+======================== */
+.controls {
+  display: flex; flex-direction: column; align-items: center; gap: clamp(1.2rem, 4vw, 2rem);
+  padding-bottom: clamp(1rem, 4vw, 2rem);
+}
+
+.flip-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text-main);
+  padding: clamp(1rem, 3.5vw, 1.2rem) clamp(2.5rem, 8vw, 4rem);
+  border-radius: 999px;
+  font-family: var(--font);
+  font-size: clamp(0.9rem, 3.5vw, 1rem); 
+  font-weight: 500; letter-spacing: 4px;
+  cursor: pointer;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  outline: none;
+  white-space: nowrap;
+}
+
+/* Mobile hover optimizations (only hover if supported) */
+@media (hover: hover) and (pointer: fine) {
+  .flip-btn:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.4);
+    box-shadow: 0 8px 25px rgba(255,255,255,0.05), inset 0 0 15px rgba(255,255,255,0.05);
+    transform: translateY(-2px);
+  }
+}
+
+.flip-btn:active {
+  transform: translateY(2px) scale(0.98);
+}
+.flip-btn:disabled {
+  opacity: 0.5; cursor: not-allowed;
+  transform: none; box-shadow: none;
+}
+
+.stats-pill {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 320px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: clamp(0.6rem, 2vw, 0.75rem) clamp(1.2rem, 5vw, 2rem);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.stat {
+  display: flex; flex-direction: column; align-items: center;
+  flex: 1;
+}
+.stat-label {
+  font-size: clamp(0.55rem, 2vw, 0.65rem); 
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 1px; margin-bottom: 2px;
+}
+.stat-val {
+  font-size: clamp(0.9rem, 3vw, 1.1rem); 
+  font-weight: 600;
+  color: var(--text-main);
+}
+.divider {
+  width: 1px; height: 24px;
+  background: rgba(255,255,255,0.1);
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
